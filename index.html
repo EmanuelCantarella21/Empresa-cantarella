@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Outdoors em Sarandi e Região | Gestão de Marketing OOH</title>
+  <style>
+    :root {
+      --azul-principal: #254edb;
+      --azul-escuro: #1835a8;
+      --fundo-escuro: #111215;
+      --card-escuro: #1b1d22;
+      --texto-claro: #ffffff;
+      --texto-suave: #d6dcff;
+      --destaque-whatsapp: #25d366;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--fundo-escuro);
+      color: var(--texto-claro);
+      overflow-x: hidden;
+    }
+
+    /* Cabeçalho */
+    header {
+      background-color: var(--azul-principal);
+      padding: 18px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      letter-spacing: -0.5px;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 24px;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      opacity: 0.92;
+      transition: opacity 0.2s;
+    }
+
+    nav a:hover {
+      opacity: 1;
+      text-decoration: underline;
+    }
+
+    /* Hero Section (Topo Azul) */
+    .hero {
+      background: linear-gradient(135deg, var(--azul-principal), var(--azul-escuro));
+      padding: 64px 6% 80px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.1;
+      margin-bottom: 18px;
+      text-transform: uppercase;
+    }
+
+    .hero p {
+      color: var(--texto-suave);
+      font-size: 1.05rem;
+      line-height: 1.6;
+      margin-bottom: 26px;
+      max-width: 540px;
+    }
+
+    .btn-cta {
+      display: inline-block;
+      background-color: #ffffff;
+      color: var(--azul-escuro);
+      font-weight: bold;
+      padding: 14px 26px;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: transform 0.2s, background-color 0.2s;
+    }
+
+    .btn-cta:hover {
+      transform: translateY(-2px);
+      background-color: #eef2ff;
+    }
+
+    .hero-card {
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 14px;
+      padding: 24px;
+      backdrop-filter: blur(6px);
+    }
+
+    .hero-card h2 {
+      font-size: 1.2rem;
+      margin-bottom: 12px;
+    }
+
+    .hero-card ul {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      color: var(--texto-suave);
+      font-size: 0.95rem;
+    }
+
+    /* Seção Escura: Carrossel de Pontos Estratégicos */
+    .vitrine-section {
+      padding: 72px 6%;
+      background-color: var(--fundo-escuro);
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .section-header h2 {
+      font-size: 1.8rem;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .section-header p {
+      color: #b5b8c2;
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    .carousel-wrapper {
+      position: relative;
+      overflow: hidden;
+      border-radius: 12px;
+    }
+
+    .carousel-track {
+      display: flex;
+      transition: transform 0.55s ease;
+    }
+
+    .outdoor-slide {
+      min-width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .ponto-card {
+      background-color: var(--card-escuro);
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #2a2d36;
+    }
+
+    .ponto-card img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .ponto-info {
+      padding: 14px;
+    }
+
+    .ponto-info h3 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .ponto-info span {
+      font-size: 0.85rem;
+      color: #9aa0b4;
+    }
+
+    .carousel-controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .carousel-btn {
+      background-color: var(--card-escuro);
+      color: #fff;
+      border: 1px solid #353945;
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .carousel-btn:hover {
+      background-color: var(--azul-principal);
+    }
+
+    .dots {
+      display: flex;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: #444959;
+      border: none;
+      cursor: pointer;
+    }
+
+    .dot.active {
+      background-color: var(--azul-principal);
+      transform: scale(1.2);
+    }
+
+    /* Seção de Gestão e Regiões */
+    .gestao-section {
+      padding: 64px 6% 84px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .feature-box {
+      background-color: var(--card-escuro);
+      padding: 26px;
+      border-radius: 12px;
+      border: 1px solid #282b34;
+    }
+
+    .feature-box h3 {
+      margin-bottom: 10px;
+      color: #8ea6ff;
+    }
+
+    .feature-box p {
+      color: #c7cbd6;
+      line-height: 1.55;
+      font-size: 0.95rem;
+    }
+
+    /* Animação ao rolar para baixo */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Rodapé */
+    footer {
+      background-color: #0b0c0e;
+      text-align: center;
+      padding: 28px 6%;
+      color: #8c91a3;
+      font-size: 0.9rem;
+      border-top: 1px solid #1e2129;
+    }
+
+    /* Botão flutuante WhatsApp */
+    .whatsapp-float {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      background-color: var(--destaque-whatsapp);
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 13px 18px;
+      border-radius: 999px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+      z-index: 200;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      .outdoor-slide {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .gestao-section {
+        grid-template-columns: 1fr;
+      }
+      nav ul {
+        display: none;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .outdoor-slide {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="#" class="logo">sarandi<span style="font-weight: 400;">ooh</span></a>
+    <nav>
+      <ul>
+        <li><a href="#pontos">PONTOS ESTRATÉGICOS</a></li>
+        <li><a href="#gestao">GESTÃO DE CAMPANHAS</a></li>
+        <li><a href="#contato">ORÇAMENTO</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero reveal">
+    <div>
+      <h1>MARKETING EM OUTDOOR EM SARANDI E REGIÃO</h1>
+      <p>
+        Gerenciamos campanhas completas de mídia exterior em pontos de alto fluxo de Sarandi e cidades vizinhas.
+        Do planejamento de rota à veiculação e acompanhamento da sua marca nas ruas.
+      </p>
+      <a href="#contato" class="btn-cta">SOLICITAR ORÇAMENTO</a>
+    </div>
+
+    <div class="hero-card">
+      <h2>O que entregamos na sua campanha</h2>
+      <ul>
+        <li>✔ Mapeamento de vias estratégicas em Sarandi e região</li>
+        <li>✔ Gestão de criativos de alto impacto visual</li>
+        <li>✔ Monitoramento e relatório fotográfico da veiculação</li>
+        <li>✔ Atendimento direto para negócios locais e regionais</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="pontos" class="vitrine-section reveal">
+    <div class="section-header">
+      <h2>PONTOS E CAMPANHAS EM DESTAQUE</h2>
+      <p>
+        Acompanhe exemplos de espaços e campanhas gerenciadas com foco em visibilidade diária em Sarandi e região.
+      </p>
+    </div>
+
+    <div class="carousel-wrapper">
+      <div class="carousel-track" id="carouselTrack">
+        <!-- Slide 1 -->
+        <div class="outdoor-slide">
+          <article class="ponto-card">
+            <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=800&q=80" alt="Outdoor em avenida movimentada" />
+            <div class="ponto-info">
+              <h3>Avenida Ademar Bornia</h3>
+              <span>Sarandi • Alto fluxo diário</span>
+            </div>
+          </article>
+          <article class="ponto-card">
+            <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80" alt="Campanha comercial urbana" />
+            <div class="ponto-info">
+              <h3>Eixo Metropolitano</h3>
+              <span>Ligação Sarandi – Maringá</span>
+            </div>
+          </article>
+          <article class="ponto-card">
+            <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=800&q=80" alt="Estratégia de marketing local" />
+            <div class="ponto-info">
+              <h3>Região Central</h3>
+              <span>Sarandi • Comércio e serviços</span>
+            </div>
+          </article>
+          <article class="ponto-card">
+            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80" alt="Planejamento de mídia regional" />
+            <div class="ponto-info">
+              <h3>Rota Regional</h3>
+              <span>Sarandi e municípios vizinhos</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="outdoor-slide">
+          <article class="ponto-card">
+            <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=800&q=80" alt="Planejamento de campanha" />
+            <div class="ponto-info">
+              <h3>Corredor de Acesso</h3>
+              <span>Sarandi • Fluxo contínuo</span>
+            </div>
+          </article>
+          <article class="ponto-card">
+            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=800&q=80" alt="Equipe de gestão de marketing" />
+            <div class="ponto-info">
+              <h3>Gestão de Arte e Mensagem</h3>
+              <span>Leitura rápida no trânsito</span>
+            </div>
+          </article>
+          <article class="ponto-card">
+            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80" alt="Acompanhamento de resultados" />
+            <div class="ponto-info">
+              <h3>Relatório de Veiculação</h3>
+              <span>Acompanhamento do período ativo</span>
+            </div>
+          </article>
+          <article class="ponto-card">
+            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80" alt="Parcerias comerciais" />
+            <div class="ponto-info">
+              <h3>Planos Sob Medida</h3>
+              <span>Para varejo, indústrias e serviços</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="carousel-controls">
+      <button class="carousel-btn" id="prevBtn" aria-label="Slide anterior">◀</button>
+      <div class="dots" id="carouselDots"></div>
+      <button class="carousel-btn" id="nextBtn" aria-label="Próximo slide">▶</button>
+    </div>
+  </section>
+
+  <section id="gestao" class="gestao-section">
+    <div class="feature-box reveal">
+      <h3>01. Escolha Estratégica dos Pontos</h3>
+      <p>
+        Selecionamos locais em Sarandi e região de acordo com o público da sua empresa, horários de pico e rotas de deslocamento.
+      </p>
+    </div>
+
+    <div class="feature-box reveal">
+      <h3>02. Gestão ponta a ponta</h3>
+      <p>
+        Cuidamos da organização da campanha, prazos de exibição e atualização das peças para manter sua marca sempre presente.
+      </p>
+    </div>
+
+    <div class="feature-box reveal">
+      <h3>03. Presença Local Constante</h3>
+      <p>
+        Reforçamos o reconhecimento da sua marca todos os dias no trajeto de quem mora, trabalha ou circula pela região.
+      </p>
+    </div>
+  </section>
+
+  <footer id="contato">
+    <p>Gestão de Marketing em Outdoor • Atuação em Sarandi e Região</p>
+  </footer>
+
+  <a
+    href="https://wa.me/5544999999999?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20outdoors%20em%20Sarandi%20e%20regi%C3%A3o."
+    target="_blank"
+    rel="noopener noreferrer"
+    class="whatsapp-float"
+  >
+    WhatsApp
+  </a>
+
+  <script>
+    // 1. Revelar elementos conforme a rolagem da página
+    const revealElements = document.querySelectorAll(".reveal");
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target); // anima apenas uma vez
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+
+    revealElements.forEach((el) => observer.observe(el));
+
+    // 2. Carrossel automático com botões e bolinhas indicadoras
+    const track = document.getElementById("carouselTrack");
+    const slides = document.querySelectorAll(".outdoor-slide");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const dotsContainer = document.getElementById("carouselDots");
+
+    let currentIndex = 0;
+    const totalSlides = slides.length;
+
+    // Cria os indicadores (dots)
+    slides.forEach((_, index) => {
+      const dot = document.createElement("button");
+      dot.classList.add("dot");
+      if (index === 0) dot.classList.add("active");
+      dot.setAttribute("aria-label", `Ir para o slide ${index + 1}`);
+      dot.addEventListener("click", () => {
+        goToSlide(index);
+        resetAutoPlay();
+      });
+      dotsContainer.appendChild(dot);
+    });
+
+    const dots = document.querySelectorAll(".dot");
+
+    function goToSlide(index) {
+      currentIndex = (index + totalSlides) % totalSlides;
+      track.style.transform = `translateX(-${currentIndex * 100}%)`;
+
+      dots.forEach((dot, i) => {
+        dot.classList.toggle("active", i === currentIndex);
+      });
+    }
+
+    prevBtn.addEventListener("click", () => {
+      goToSlide(currentIndex - 1);
+      resetAutoPlay();
+    });
+
+    nextBtn.addEventListener("click", () => {
+      goToSlide(currentIndex + 1);
+      resetAutoPlay();
+    });
+
+    // Rotação automática a cada 4,5 segundos
+    let autoPlay = setInterval(() => {
+      goToSlide(currentIndex + 1);
+    }, 4500);
+
+    function resetAutoPlay() {
+      clearInterval(autoPlay);
+      autoPlay = setInterval(() => {
+        goToSlide(currentIndex + 1);
+      }, 4500);
+    }
+  </script>
+</body>
+</html>
