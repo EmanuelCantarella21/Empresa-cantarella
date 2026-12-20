@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestão de Campanhas | Sarandi e Região</title>
+  <style>
+    :root {
+      --azul-principal: #254edb;
+      --azul-escuro: #1835a8;
+      --fundo-escuro: #111215;
+      --card-escuro: #1b1d22;
+      --texto-claro: #ffffff;
+      --texto-suave: #d6dcff;
+      --destaque-whatsapp: #25d366;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, Helvetica, sans-serif; }
+    body { background-color: var(--fundo-escuro); color: var(--texto-claro); }
+
+    header {
+      background-color: var(--azul-principal);
+      padding: 18px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo { font-size: 1.5rem; font-weight: bold; color: #fff; text-decoration: none; }
+    nav ul { list-style: none; display: flex; gap: 24px; }
+    nav a { color: #fff; text-decoration: none; font-size: 0.9rem; font-weight: 600; }
+    nav a.ativo { text-decoration: underline; }
+
+    .banner-topo {
+      background: linear-gradient(135deg, var(--azul-principal), var(--azul-escuro));
+      padding: 48px 6%;
+    }
+
+    .banner-topo h1 { font-size: 2.2rem; margin-bottom: 10px; text-transform: uppercase; }
+    .banner-topo p { color: var(--texto-suave); max-width: 680px; line-height: 1.5; }
+
+    .etapas {
+      padding: 56px 6% 80px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .etapa-card {
+      background-color: var(--card-escuro);
+      border: 1px solid #2a2d36;
+      border-radius: 12px;
+      padding: 26px;
+    }
+
+    .etapa-card h2 { color: #8ea6ff; margin-bottom: 10px; font-size: 1.2rem; }
+    .etapa-card p { color: #c7cbd6; line-height: 1.6; }
+
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    footer {
+      background-color: #0b0c0e;
+      text-align: center;
+      padding: 28px 6%;
+      color: #8c91a3;
+      font-size: 0.9rem;
+      border-top: 1px solid #1e2129;
+    }
+
+    .whatsapp-float {
+      position: fixed; right: 22px; bottom: 22px;
+      background-color: var(--destaque-whatsapp); color: #fff;
+      text-decoration: none; font-weight: bold; padding: 13px 18px; border-radius: 999px;
+    }
+
+    @media (max-width: 800px) {
+      .etapas { grid-template-columns: 1fr; }
+      nav ul { gap: 12px; flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo">sarandi<span style="font-weight: 400;">ooh</span></a>
+    <nav>
+      <ul>
+        <li><a href="index.html">INÍCIO</a></li>
+        <li><a href="pontos.html">PONTOS ESTRATÉGICOS</a></li>
+        <li><a href="gestao.html" class="ativo">GESTÃO DE CAMPANHAS</a></li>
+        <li><a href="orcamento.html">ORÇAMENTO</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="banner-topo reveal">
+    <h1>Gestão de Campanhas</h1>
+    <p>
+      Organizamos toda a operação de marketing em outdoors para a empresa do cliente em Sarandi e região, sem dor de cabeça.
+    </p>
+  </section>
+
+  <section class="etapas">
+    <div class="etapa-card reveal">
+      <h2>1. Planejamento e Mapeamento</h2>
+      <p>Definimos os melhores pontos e rotas de acordo com o objetivo comercial, público-alvo e orçamento da empresa.</p>
+    </div>
+
+    <div class="etapa-card reveal">
+      <h2>2. Direção Criativa para Rua</h2>
+      <p>Orientamos e gerenciamos artes com mensagem direta, contraste e legibilidade rápida para quem passa de carro ou a pé.</p>
+    </div>
+
+    <div class="etapa-card reveal">
+      <h2>3. Cronograma e Veiculação</h2>
+      <p>Acompanhamos prazos de instalação, troca de campanhas e períodos ativos em Sarandi e municípios da região.</p>
+    </div>
+
+    <div class="etapa-card reveal">
+      <h2>4. Conferência e Acompanhamento</h2>
+      <p>Entregamos registros e acompanhamento contínuo para que o cliente tenha transparência sobre sua presença nas ruas.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>Gestão de Marketing em Outdoor • Atuação em Sarandi e Região</p>
+  </footer>
+
+  <a href="https://wa.me/5544999999999" target="_blank" rel="noopener noreferrer" class="whatsapp-float">WhatsApp</a>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>
