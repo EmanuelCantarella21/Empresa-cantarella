@@ -32,7 +32,6 @@
       overflow-x: hidden;
     }
 
-    /* Cabeçalho */
     header {
       background-color: var(--azul-principal);
       padding: 18px 6%;
@@ -73,7 +72,6 @@
       text-decoration: underline;
     }
 
-    /* Hero Section (Topo Azul) */
     .hero {
       background: linear-gradient(135deg, var(--azul-principal), var(--azul-escuro));
       padding: 64px 6% 80px;
@@ -135,7 +133,6 @@
       font-size: 0.95rem;
     }
 
-    /* Seção Escura: Carrossel de Pontos Estratégicos */
     .vitrine-section {
       padding: 72px 6%;
       background-color: var(--fundo-escuro);
@@ -245,7 +242,6 @@
       transform: scale(1.2);
     }
 
-    /* Seção de Gestão e Regiões */
     .gestao-section {
       padding: 64px 6% 84px;
       display: grid;
@@ -271,7 +267,6 @@
       font-size: 0.95rem;
     }
 
-    /* Animação ao rolar para baixo */
     .reveal {
       opacity: 0;
       transform: translateY(32px);
@@ -283,7 +278,6 @@
       transform: translateY(0);
     }
 
-    /* Rodapé */
     footer {
       background-color: #0b0c0e;
       text-align: center;
@@ -293,7 +287,6 @@
       border-top: 1px solid #1e2129;
     }
 
-    /* Botão flutuante WhatsApp */
     .whatsapp-float {
       position: fixed;
       right: 22px;
@@ -319,7 +312,8 @@
         grid-template-columns: 1fr;
       }
       nav ul {
-        display: none;
+        gap: 14px;
+        flex-wrap: wrap;
       }
     }
 
@@ -333,12 +327,12 @@
 <body>
 
   <header>
-    <a href="#" class="logo">sarandi<span style="font-weight: 400;">ooh</span></a>
+    <a href="index.html" class="logo">sarandi<span style="font-weight: 400;">ooh</span></a>
     <nav>
       <ul>
-        <li><a href="#pontos">PONTOS ESTRATÉGICOS</a></li>
-        <li><a href="#gestao">GESTÃO DE CAMPANHAS</a></li>
-        <li><a href="#contato">ORÇAMENTO</a></li>
+        <li><a href="pontos.html">PONTOS ESTRATÉGICOS</a></li>
+        <li><a href="gestao.html">GESTÃO DE CAMPANHAS</a></li>
+        <li><a href="orcamento.html">ORÇAMENTO</a></li>
       </ul>
     </nav>
   </header>
@@ -350,7 +344,7 @@
         Gerenciamos campanhas completas de mídia exterior em pontos de alto fluxo de Sarandi e cidades vizinhas.
         Do planejamento de rota à veiculação e acompanhamento da sua marca nas ruas.
       </p>
-      <a href="#contato" class="btn-cta">SOLICITAR ORÇAMENTO</a>
+      <a href="orcamento.html" class="btn-cta">SOLICITAR ORÇAMENTO</a>
     </div>
 
     <div class="hero-card">
@@ -364,7 +358,7 @@
     </div>
   </section>
 
-  <section id="pontos" class="vitrine-section reveal">
+  <section class="vitrine-section reveal">
     <div class="section-header">
       <h2>PONTOS E CAMPANHAS EM DESTAQUE</h2>
       <p>
@@ -374,7 +368,6 @@
 
     <div class="carousel-wrapper">
       <div class="carousel-track" id="carouselTrack">
-        <!-- Slide 1 -->
         <div class="outdoor-slide">
           <article class="ponto-card">
             <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=800&q=80" alt="Outdoor em avenida movimentada" />
@@ -406,7 +399,6 @@
           </article>
         </div>
 
-        <!-- Slide 2 -->
         <div class="outdoor-slide">
           <article class="ponto-card">
             <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=800&q=80" alt="Planejamento de campanha" />
@@ -447,7 +439,7 @@
     </div>
   </section>
 
-  <section id="gestao" class="gestao-section">
+  <section class="gestao-section">
     <div class="feature-box reveal">
       <h3>01. Escolha Estratégica dos Pontos</h3>
       <p>
@@ -470,12 +462,12 @@
     </div>
   </section>
 
-  <footer id="contato">
+  <footer>
     <p>Gestão de Marketing em Outdoor • Atuação em Sarandi e Região</p>
   </footer>
 
   <a
-    href="https://wa.me/5544988379241?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20outdoors%20em%20Sarandi%20e%20regi%C3%A3o."
+    href="https://wa.me/5544999999999?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20outdoors%20em%20Sarandi%20e%20regi%C3%A3o."
     target="_blank"
     rel="noopener noreferrer"
     class="whatsapp-float"
@@ -484,24 +476,20 @@
   </a>
 
   <script>
-    // 1. Revelar elementos conforme a rolagem da página
     const revealElements = document.querySelectorAll(".reveal");
-
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add("visible");
-            observer.unobserve(entry.target); // anima apenas uma vez
+            observer.unobserve(entry.target);
           }
         });
       },
       { threshold: 0.15 }
     );
-
     revealElements.forEach((el) => observer.observe(el));
 
-    // 2. Carrossel automático com botões e bolinhas indicadoras
     const track = document.getElementById("carouselTrack");
     const slides = document.querySelectorAll(".outdoor-slide");
     const prevBtn = document.getElementById("prevBtn");
@@ -511,7 +499,6 @@
     let currentIndex = 0;
     const totalSlides = slides.length;
 
-    // Cria os indicadores (dots)
     slides.forEach((_, index) => {
       const dot = document.createElement("button");
       dot.classList.add("dot");
@@ -529,7 +516,6 @@
     function goToSlide(index) {
       currentIndex = (index + totalSlides) % totalSlides;
       track.style.transform = `translateX(-${currentIndex * 100}%)`;
-
       dots.forEach((dot, i) => {
         dot.classList.toggle("active", i === currentIndex);
       });
@@ -545,7 +531,6 @@
       resetAutoPlay();
     });
 
-    // Rotação automática a cada 4,5 segundos
     let autoPlay = setInterval(() => {
       goToSlide(currentIndex + 1);
     }, 4500);
